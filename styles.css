@@ -817,6 +817,55 @@ a {
   overflow: hidden;
 }
 
+.lightbox[data-image-fullscreen="true"] {
+  padding: 0;
+}
+
+.lightbox[data-image-fullscreen="true"] .lightbox-backdrop {
+  background: rgba(5, 7, 9, 0.98);
+}
+
+.lightbox[data-image-fullscreen="true"] .lightbox-panel,
+.lightbox[data-image-fullscreen="true"] .lightbox-stage,
+.lightbox[data-image-fullscreen="true"] .lightbox-figure {
+  min-height: 100dvh;
+}
+
+.lightbox[data-image-fullscreen="true"] .lightbox-panel {
+  gap: 0;
+}
+
+.lightbox[data-image-fullscreen="true"] .lightbox-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  gap: 0;
+}
+
+.lightbox[data-image-fullscreen="true"] .lightbox-figure {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: max(0.25rem, env(safe-area-inset-top)) max(0.25rem, env(safe-area-inset-right))
+    max(0.25rem, env(safe-area-inset-bottom)) max(0.25rem, env(safe-area-inset-left));
+}
+
+.lightbox[data-image-fullscreen="true"] .lightbox-figure img {
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100dvh;
+  object-fit: contain;
+  box-shadow: none;
+  cursor: zoom-out;
+}
+
+.lightbox[data-image-fullscreen="true"] .lightbox-toolbar,
+.lightbox[data-image-fullscreen="true"] .lightbox-nav,
+.lightbox[data-image-fullscreen="true"] .lightbox-figure figcaption {
+  display: none;
+}
+
 @keyframes rise-in {
   to {
     transform: translateY(0);
@@ -903,54 +952,5 @@ a {
 
   .lanes-grid {
     grid-template-columns: 1fr;
-  }
-
-  .lightbox[data-image-fullscreen="true"] {
-    padding: 0;
-  }
-
-  .lightbox[data-image-fullscreen="true"] .lightbox-backdrop {
-    background: rgba(5, 7, 9, 0.98);
-  }
-
-  .lightbox[data-image-fullscreen="true"] .lightbox-panel,
-  .lightbox[data-image-fullscreen="true"] .lightbox-stage,
-  .lightbox[data-image-fullscreen="true"] .lightbox-figure {
-    min-height: 100dvh;
-  }
-
-  .lightbox[data-image-fullscreen="true"] .lightbox-panel {
-    gap: 0;
-  }
-
-  .lightbox[data-image-fullscreen="true"] .lightbox-stage {
-    display: grid;
-    grid-template-columns: 1fr;
-    align-items: stretch;
-    gap: 0;
-  }
-
-  .lightbox[data-image-fullscreen="true"] .lightbox-figure {
-    display: grid;
-    align-items: center;
-    justify-items: center;
-    padding: max(0.25rem, env(safe-area-inset-top)) max(0.25rem, env(safe-area-inset-right))
-      max(0.25rem, env(safe-area-inset-bottom)) max(0.25rem, env(safe-area-inset-left));
-  }
-
-  .lightbox[data-image-fullscreen="true"] .lightbox-figure img {
-    width: 100%;
-    height: 100%;
-    max-width: 100vw;
-    max-height: 100dvh;
-    object-fit: contain;
-    box-shadow: none;
-    cursor: zoom-out;
-  }
-
-  .lightbox[data-image-fullscreen="true"] .lightbox-toolbar,
-  .lightbox[data-image-fullscreen="true"] .lightbox-nav,
-  .lightbox[data-image-fullscreen="true"] .lightbox-figure figcaption {
-    display: none;
   }
 }

@@ -897,7 +897,7 @@
     const image = lightbox.querySelector("img");
     const caption = lightbox.querySelector("figcaption");
     const panel = lightbox.querySelector(".lightbox-panel");
-    const mobileFullscreenQuery = window.matchMedia("(max-width: 640px)");
+    const mobileFullscreenQuery = window.matchMedia("(max-width: 640px), (hover: none) and (pointer: coarse)");
     let currentIndex = 0;
 
     function setImageFullscreen(isFullscreen) {
