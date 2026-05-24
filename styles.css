@@ -858,6 +858,8 @@ a {
   object-fit: contain;
   box-shadow: none;
   cursor: zoom-out;
+  touch-action: none;
+  user-select: none;
 }
 
 .lightbox[data-image-fullscreen="true"] .lightbox-toolbar,

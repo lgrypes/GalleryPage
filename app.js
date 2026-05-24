@@ -899,6 +899,9 @@
     const panel = lightbox.querySelector(".lightbox-panel");
     const mobileFullscreenQuery = window.matchMedia("(max-width: 640px), (hover: none) and (pointer: coarse)");
     let currentIndex = 0;
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let suppressImageClick = false;
 
     function setImageFullscreen(isFullscreen) {
       lightbox.dataset.imageFullscreen = isFullscreen ? "true" : "false";
@@ -971,7 +974,55 @@
       }
 
       event.stopPropagation();
+      if (suppressImageClick) {
+        suppressImageClick = false;
+        return;
+      }
+
       setImageFullscreen(lightbox.dataset.imageFullscreen !== "true");
+    });
+
+    image.addEventListener(
+      "touchstart",
+      (event) => {
+        if (lightbox.dataset.imageFullscreen !== "true" || event.touches.length !== 1) {
+          return;
+        }
+
+        swipeStartX = event.touches[0].clientX;
+        swipeStartY = event.touches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    image.addEventListener(
+      "touchmove",
+      (event) => {
+        if (lightbox.dataset.imageFullscreen === "true") {
+          event.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+
+    image.addEventListener("touchend", (event) => {
+      if (lightbox.dataset.imageFullscreen !== "true" || !event.changedTouches.length) {
+        return;
+      }
+
+      const deltaX = event.changedTouches[0].clientX - swipeStartX;
+      const deltaY = event.changedTouches[0].clientY - swipeStartY;
+      const isHorizontalSwipe = Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3;
+
+      if (!isHorizontalSwipe) {
+        return;
+      }
+
+      suppressImageClick = true;
+      updateLightbox(currentIndex + (deltaX < 0 ? 1 : -1));
+      window.setTimeout(() => {
+        suppressImageClick = false;
+      }, 250);
     });
 
     panel.addEventListener("click", (event) => {
