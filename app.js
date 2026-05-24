@@ -664,6 +664,9 @@
           .join("")}
       </section>
     `;
+
+    syncWallHeights();
+    window.addEventListener("resize", syncWallHeights, { passive: true });
   }
 
   function renderLocation(list) {
@@ -780,8 +783,8 @@
     return `${formatDate(getCaptureDate(earliest))} to ${formatDate(getCaptureDate(latest))}`;
   }
 
-  function syncLaneHeights() {
-    const grid = document.querySelector("#lanes-grid");
+  function syncGridHeights(gridSelector, cardSelector) {
+    const grid = document.querySelector(gridSelector);
 
     if (!grid) {
       return;
@@ -791,7 +794,7 @@
     const rowSize = parseFloat(styles.getPropertyValue("grid-auto-rows"));
     const gap = parseFloat(styles.getPropertyValue("gap"));
 
-    grid.querySelectorAll(".lane-card").forEach((card) => {
+    grid.querySelectorAll(cardSelector).forEach((card) => {
       const width = card.clientWidth;
       const imageRatio = Number(card.dataset.height) / Number(card.dataset.width);
       const mediaHeight = width * imageRatio;
@@ -800,6 +803,20 @@
       const totalHeight = mediaHeight + copyHeight;
       const span = Math.ceil((totalHeight + gap) / (rowSize + gap));
       card.style.gridRowEnd = `span ${Math.max(span, 1)}`;
+    });
+  }
+
+  function syncLaneHeights() {
+    syncGridHeights("#lanes-grid", ".lane-card");
+  }
+
+  function syncWallHeights() {
+    document.querySelectorAll(".masonry-grid").forEach((grid, index) => {
+      if (!grid.id) {
+        grid.id = `masonry-grid-${index}`;
+      }
+
+      syncGridHeights(`#${grid.id}`, ".photo-card");
     });
   }
 
