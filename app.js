@@ -897,7 +897,12 @@
     const image = lightbox.querySelector("img");
     const caption = lightbox.querySelector("figcaption");
     const panel = lightbox.querySelector(".lightbox-panel");
+    const mobileFullscreenQuery = window.matchMedia("(max-width: 640px)");
     let currentIndex = 0;
+
+    function setImageFullscreen(isFullscreen) {
+      lightbox.dataset.imageFullscreen = isFullscreen ? "true" : "false";
+    }
 
     function updateLightbox(index) {
       const safeIndex = (index + list.length) % list.length;
@@ -924,12 +929,14 @@
     function openLightbox(index) {
       updateLightbox(index);
       lightbox.dataset.open = "true";
+      setImageFullscreen(false);
       lightbox.setAttribute("aria-hidden", "false");
       document.body.classList.add("body-locked");
     }
 
     function closeLightbox() {
       lightbox.dataset.open = "false";
+      setImageFullscreen(false);
       lightbox.setAttribute("aria-hidden", "true");
       document.body.classList.remove("body-locked");
     }
@@ -952,9 +959,19 @@
 
       const navButton = event.target.closest("[data-lightbox-direction]");
       if (navButton) {
+        setImageFullscreen(false);
         updateLightbox(currentIndex + Number(navButton.dataset.lightboxDirection));
         return;
       }
+    });
+
+    image.addEventListener("click", (event) => {
+      if (!mobileFullscreenQuery.matches || lightbox.dataset.open !== "true") {
+        return;
+      }
+
+      event.stopPropagation();
+      setImageFullscreen(lightbox.dataset.imageFullscreen !== "true");
     });
 
     panel.addEventListener("click", (event) => {
