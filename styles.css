@@ -860,6 +860,27 @@ a {
   cursor: zoom-out;
   touch-action: none;
   user-select: none;
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox[data-image-fullscreen="true"][data-swipe-phase="out"][data-swipe-direction="next"] .lightbox-figure img {
+  opacity: 0.28;
+  transform: translateX(-1.6rem) scale(0.985);
+}
+
+.lightbox[data-image-fullscreen="true"][data-swipe-phase="out"][data-swipe-direction="prev"] .lightbox-figure img {
+  opacity: 0.28;
+  transform: translateX(1.6rem) scale(0.985);
+}
+
+.lightbox[data-image-fullscreen="true"][data-swipe-phase="in"][data-swipe-direction="next"] .lightbox-figure img {
+  opacity: 0.28;
+  transform: translateX(1.6rem) scale(0.985);
+}
+
+.lightbox[data-image-fullscreen="true"][data-swipe-phase="in"][data-swipe-direction="prev"] .lightbox-figure img {
+  opacity: 0.28;
+  transform: translateX(-1.6rem) scale(0.985);
 }
 
 .lightbox[data-image-fullscreen="true"] .lightbox-toolbar,

@@ -902,6 +902,7 @@
     let swipeStartX = 0;
     let swipeStartY = 0;
     let suppressImageClick = false;
+    let swipeTransitionTimer = 0;
 
     function setImageFullscreen(isFullscreen) {
       lightbox.dataset.imageFullscreen = isFullscreen ? "true" : "false";
@@ -929,7 +930,33 @@
       `;
     }
 
+    function clearSwipeTransition() {
+      window.clearTimeout(swipeTransitionTimer);
+      delete lightbox.dataset.swipePhase;
+      delete lightbox.dataset.swipeDirection;
+    }
+
+    function transitionLightboxImage(delta) {
+      const direction = delta > 0 ? "next" : "prev";
+
+      window.clearTimeout(swipeTransitionTimer);
+      lightbox.dataset.swipeDirection = direction;
+      lightbox.dataset.swipePhase = "out";
+
+      swipeTransitionTimer = window.setTimeout(() => {
+        updateLightbox(currentIndex + delta);
+        lightbox.dataset.swipePhase = "in";
+
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            delete lightbox.dataset.swipePhase;
+          });
+        });
+      }, 140);
+    }
+
     function openLightbox(index) {
+      clearSwipeTransition();
       updateLightbox(index);
       lightbox.dataset.open = "true";
       setImageFullscreen(false);
@@ -938,6 +965,7 @@
     }
 
     function closeLightbox() {
+      clearSwipeTransition();
       lightbox.dataset.open = "false";
       setImageFullscreen(false);
       lightbox.setAttribute("aria-hidden", "true");
@@ -1019,7 +1047,7 @@
       }
 
       suppressImageClick = true;
-      updateLightbox(currentIndex + (deltaX < 0 ? 1 : -1));
+      transitionLightboxImage(deltaX < 0 ? 1 : -1);
       window.setTimeout(() => {
         suppressImageClick = false;
       }, 250);
