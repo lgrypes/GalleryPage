@@ -674,13 +674,27 @@
 
     mainRoot.innerHTML = `
       <nav class="filter-rail" aria-label="Location shortcuts">
-        <a href="#all">All locations</a>
-        ${groups
-          .map(
-            (group) =>
-              `<a href="#${group.slug}">${escapeHtml(group.name)} <span aria-hidden="true">(${group.items.length})</span></a>`
-          )
-          .join("")}
+        <button
+          type="button"
+          class="filter-rail-toggle"
+          aria-expanded="false"
+          aria-controls="location-filter-panel"
+        >
+          <span class="filter-rail-toggle-copy">
+            <strong>Locations</strong>
+            <span>All locations</span>
+          </span>
+          <span class="filter-rail-indicator" aria-hidden="true"></span>
+        </button>
+        <div class="filter-rail-panel" id="location-filter-panel" aria-hidden="true">
+          <a href="#all">All locations</a>
+          ${groups
+            .map(
+              (group) =>
+                `<a href="#${group.slug}">${escapeHtml(group.name)} <span aria-hidden="true">(${group.items.length})</span></a>`
+            )
+            .join("")}
+        </div>
       </nav>
       <section class="location-groups" id="all">
         ${groups
@@ -705,6 +719,8 @@
           .join("")}
       </section>
     `;
+
+    setupLocationFilterRail();
   }
 
   function renderGridLanes(list) {
@@ -817,6 +833,28 @@
       }
 
       syncGridHeights(`#${grid.id}`, ".photo-card");
+    });
+  }
+
+  function setupLocationFilterRail() {
+    const rail = mainRoot.querySelector(".filter-rail");
+    const toggle = rail?.querySelector(".filter-rail-toggle");
+    const panel = rail?.querySelector(".filter-rail-panel");
+
+    if (!rail || !toggle || !panel) {
+      return;
+    }
+
+    function setOpen(isOpen) {
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      rail.dataset.open = isOpen ? "true" : "false";
+      panel.setAttribute("aria-hidden", String(!isOpen));
+    }
+
+    setOpen(false);
+
+    toggle.addEventListener("click", () => {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
     });
   }
 

@@ -457,9 +457,8 @@ a {
 }
 
 .filter-rail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
+  display: grid;
+  gap: 0.85rem;
   padding: 1rem;
   margin: 0 0 1.35rem;
   border-radius: 22px;
@@ -470,6 +469,94 @@ a {
   top: 0.85rem;
   z-index: 5;
   backdrop-filter: blur(12px);
+}
+
+.filter-rail-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.1rem 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+.filter-rail-toggle-copy {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.filter-rail-toggle-copy strong {
+  font-size: 0.98rem;
+}
+
+.filter-rail-toggle-copy span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.filter-rail-indicator {
+  position: relative;
+  display: inline-flex;
+  width: 1.9rem;
+  height: 1.9rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), background 240ms ease;
+}
+
+.filter-rail-indicator::before,
+.filter-rail-indicator::after {
+  content: "";
+  position: absolute;
+  width: 0.72rem;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 999px;
+}
+
+.filter-rail-indicator::after {
+  transform: rotate(90deg);
+}
+
+.filter-rail[data-open="true"] .filter-rail-indicator {
+  transform: rotate(180deg);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.filter-rail[data-open="true"] .filter-rail-indicator::after {
+  opacity: 0;
+}
+
+.filter-rail-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  width: 100%;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateY(-0.35rem);
+  transition:
+    max-height 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filter-rail[data-open="true"] .filter-rail-panel {
+  max-height: 14rem;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .filter-rail a {
