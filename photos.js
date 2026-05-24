@@ -307,11 +307,13 @@ window.GALLERY_PHOTOS = [
     title: "Camp Muir Route",
     location: "Mount Rainier, Washington, USA",
     collection: "Backcountry Skiing",
+    timestamp: "2026-05-12"
   },
   {
     src: "photos/dji_export_20260513_photo_0002.jpeg",
     title: "Camp Muir Route",
     location: "Mount Rainier, Washington, USA",
     collection: "Backcountry Skiing",
+    timestamp: "2026-05-12"
   },
 ];
